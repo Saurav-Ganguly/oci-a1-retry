@@ -1,0 +1,5 @@
+retry.log
+server.json
+*.pem
+*.key
+.env

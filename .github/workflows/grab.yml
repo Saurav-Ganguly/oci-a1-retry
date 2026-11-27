@@ -1,0 +1,23 @@
+name: grab-a1
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # GitHub may delay or skip runs under load
+  workflow_dispatch:
+concurrency:
+  group: grab-a1
+  cancel-in-progress: false
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --with oci python grab_a1.py --once
+        env:
+          OCI_USER: ${{ secrets.OCI_USER }}
+          OCI_TENANCY: ${{ secrets.OCI_TENANCY }}
+          OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
+          OCI_KEY: ${{ secrets.OCI_KEY }}
+          SSH_PUB: ${{ secrets.SSH_PUB }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
