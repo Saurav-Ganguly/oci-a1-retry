@@ -118,10 +118,11 @@ def main(once=False):
             time.sleep(random.uniform(*SLEEP))
             continue
         got = False
-        for ocpus, mem in SHAPES:
+        # CI: one random (shape, FD) per run; Oracle 429s on a 2nd launch within ~1 min
+        for ocpus, mem in ([random.choice(SHAPES)] if once else SHAPES):
             if got:
                 break
-            for fd in ([random.choice(fds)] if once else fds):  # CI: 1 try per shape, avoids 429
+            for fd in ([random.choice(fds)] if once else fds):
                 try:
                     inst = try_launch(ad, fd, subnet, image, ocpus, mem)
                     log(f"SUCCESS round {n}: {ocpus} OCPU/{mem} GB in {fd} -> {inst.id}")
