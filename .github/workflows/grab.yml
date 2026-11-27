@@ -1,7 +1,7 @@
 name: grab-a1
 on:
   schedule:
-    - cron: "*/10 * * * *"   # GitHub may delay or skip runs under load
+    - cron: "7,17,27,37,47,57 * * * *"   # off the :00/:10 rush; GitHub still may delay or skip
   workflow_dispatch:
 concurrency:
   group: grab-a1
